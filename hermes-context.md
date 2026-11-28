@@ -6,6 +6,7 @@ Nico Rubino's personal portfolio site hosted on GitHub Pages at `rubinonico.gith
 ## Structure
 - `index.html` — Main landing page (CRT-terminal style, Times New Roman, cream background)
 - `finance.html` — Finance section: Concentrated LP, LP Engine, Systematic Trading Research
+- `openworks.html` — **Tailored page, unlinked from index.** AI build portfolio aimed at the OpenAI OpenWorks partner application; send the URL directly, keep it out of the nav and the résumé
 - `gaming.html` — Gaming section: 3 live poker demos (Five Card Draw, Texas Hold'em v1/v2)
 - `labs.html` — Labs section: White Mule, Morgul/Silmaril, eforce_automator.py, homelab, knowledge architecture
 - `holdem-scratch.html` / `holdem-scratch-B.html` — Playable Texas Hold'em poker games (vanilla JS)
