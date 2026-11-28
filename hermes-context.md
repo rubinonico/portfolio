@@ -6,7 +6,14 @@ Nico Rubino's personal portfolio site hosted on GitHub Pages at `rubinonico.gith
 ## Structure
 - `index.html` — Main landing page (CRT-terminal style, Times New Roman, cream background)
 - `finance.html` — Finance section: Concentrated LP, LP Engine, Systematic Trading Research
-- `openworks.html` — **Tailored page, unlinked from index.** AI build portfolio aimed at the OpenAI OpenWorks partner application; send the URL directly, keep it out of the nav and the résumé
+- `openworks.html` — **Tailored page, unlinked from index.** AI build portfolio aimed at the OpenAI OpenWorks partner application; send the URL directly, keep it out of the nav and the résumé. Live at `rubinonico.github.io/portfolio/openworks.html`
+- `openworks-application-answers.md` — Field-by-field draft for the OpenWorks partner form, with a source check (no FL pilot city, four days/month commitment). Q6 commitment left unanswered on purpose.
+- **Tailored-page rule:** one page per audience, each unlinked from the index and from the résumé, each reached only by the URL pasted into that application. The index stays one general page. Page → audience map:
+  - `openworks.html` → OpenAI OpenWorks partner (small-business AI partner)
+  - `finance.html` → finance/quant roles
+  - `labs.html` → systems / hardware / homelab roles
+  - `gaming.html` → shipped-front-end evidence
+  - (next slots, not built: accounting/audit roles, healthcare ops roles)
 - `gaming.html` — Gaming section: 3 live poker demos (Five Card Draw, Texas Hold'em v1/v2)
 - `labs.html` — Labs section: White Mule, Morgul/Silmaril, eforce_automator.py, homelab, knowledge architecture
 - `holdem-scratch.html` / `holdem-scratch-B.html` — Playable Texas Hold'em poker games (vanilla JS)
