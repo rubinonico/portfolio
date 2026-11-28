@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nico Rubino — AI Build Portfolio</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #555;
+    --rule: #c9c2b4;
+    --accent: #8a1f1f;
+    --cream: #faf8f4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Times New Roman', Georgia, serif;
+    line-height: 1.7;
+    padding: 0 1.25rem;
+  }
+
+  .page { max-width: 720px; margin: 3rem auto; }
+
+  header {
+    text-align: center;
+    padding-bottom: 1.25rem;
+    border-bottom: 1.5px solid var(--rule);
+  }
+
+  h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.35rem;
+  }
+
+  .kicker {
+    font-size: 1.18rem;
+    font-style: italic;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .contact { font-size: 1.2rem; color: var(--muted); letter-spacing: 0.01em; }
+  .contact a { color: var(--muted); text-decoration: none; }
+  .contact a:hover { text-decoration: underline; color: var(--ink); }
+  .contact .sep { color: var(--rule); }
+
+  .downloads { margin-top: 0.9rem; font-size: 1.12rem; }
+  .downloads a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1px;
+  }
+  .downloads a:hover { border-bottom-color: var(--accent); }
+  .downloads .sep { color: var(--rule); }
+
+  section { margin: 1.75rem 0; }
+
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 0.9rem;
+    border-bottom: 0.5px solid var(--rule);
+    padding-bottom: 0.3rem;
+  }
+
+  .lede { font-size: 1.24rem; line-height: 1.7; }
+
+  /* Build entries */
+  .build { margin-bottom: 1.25rem; }
+  .build .name { font-size: 1.24rem; font-weight: 700; }
+  .build .type {
+    font-size: 1.06rem;
+    color: var(--accent);
+    font-style: italic;
+    letter-spacing: 0.03em;
+  }
+  .build p { font-size: 1.18rem; line-height: 1.65; margin-top: 0.15rem; }
+  .build .proof {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    font-style: italic;
+  }
+  .build a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .build a:hover { border-bottom-color: var(--accent); }
+
+  /* Steps */
+  ol.steps { margin-left: 1.3rem; }
+  ol.steps li {
+    font-size: 1.19rem;
+    line-height: 1.65;
+    margin-bottom: 0.55rem;
+  }
+  ol.steps li strong { font-weight: 700; }
+
+  .note {
+    font-size: 1.14rem;
+    color: var(--muted);
+    font-style: italic;
+    border-left: 2px solid var(--rule);
+    padding-left: 0.9rem;
+    margin-top: 0.9rem;
+  }
+
+  footer {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1.5px solid var(--rule);
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { text-decoration: underline; color: var(--ink); }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 2.2rem; }
+    .contact { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>Nico Rubino</h1>
+    <div class="kicker">AI Build Portfolio &mdash; Automation for Small Business</div>
+    <p class="contact">
+      <span>St. Petersburg, FL (relocating Q4 2026)</span>
+      <span class="sep">&nbsp;&middot;&nbsp;</span>
+      <a href="mailto:rubinonico.jobs@gmail.com">rubinonico.jobs@gmail.com</a>
+      <span class="sep">&nbsp;&middot;&nbsp;</span>
+      <span>239-227-3823</span>
+    </p>
+    <div class="downloads">
+      <a href="index.html">&larr; Main page</a>
+      <span class="sep">&nbsp;&middot;&nbsp;</span>
+      <a href="assets/Rubino_Resume.pdf">Resume (PDF)</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>What This Page Is</h2>
+    <p class="lede">
+      A working inventory of the things I have actually built &mdash; each one linked to the file or the
+      live page it came from. I build small automations with AI agents, then hand the files and a plain-English
+      runbook to whoever owns the process, so the thing keeps running after I leave the room. That handover,
+      not the build, is the part most owners are missing.
+    </p>
+    <p class="note">
+      Every claim below traces to an artifact in this repository or a page on this site. There are no
+      projected numbers and no time-saved estimates on this page.
+    </p>
+  </section>
+
+  <section>
+    <h2>Selected Builds</h2>
+
+    <div class="build">
+      <div class="name">Distributed Agent Infrastructure</div>
+      <div class="type">Systems &middot; local and hosted models</div>
+      <p>
+        A Proxmox home lab running containerised services, network storage, and GPU compute, with tiered
+        model routing: routine work runs on a local model, and only the hard calls go to a hosted one.
+        This is the machine the rest of this page was built on.
+      </p>
+      <p class="proof">Detail: <a href="labs.html">Labs &mdash; Homelab</a></p>
+    </div>
+
+    <div class="build">
+      <div class="name">Hybrid Retrieval Over a Working Knowledge Base</div>
+      <div class="type">Python &middot; keyword plus semantic search</div>
+      <p>
+        Keyword search fails when the owner uses different words than the document; semantic search fails
+        when they need an exact figure. This system runs both and merges the rankings, so a question returns
+        the passage it came from rather than a paraphrase of it.
+      </p>
+      <p class="proof">Detail: <a href="labs.html">Labs &mdash; Knowledge Architecture</a></p>
+    </div>
+
+    <div class="build">
+      <div class="name">Document Retrieval Pipeline for a Medical Practice</div>
+      <div class="type">Python &middot; published script</div>
+      <p>
+        A practice was spending hours per week logging into a state reporting portal, pulling one document
+        per patient, and renaming each file by hand. The script reads a patient list, retrieves each report,
+        and files it under the correct name &mdash; turning a repeated manual task into one batch run.
+      </p>
+      <p class="proof">
+        Code published in this repository: <a href="eforce_automator.py">eforce_automator.py</a>
+        (credentials and identifiers stripped).
+      </p>
+    </div>
+
+    <div class="build">
+      <div class="name">Shipped Browser Applications</div>
+      <div class="type">Vanilla JavaScript &middot; no build step, no dependencies</div>
+      <p>
+        Playable card games built to run by opening a single file &mdash; no install, no framework, no
+        network. A small business owner can be handed the folder and it works, which is the same delivery
+        constraint I hold every automation to.
+      </p>
+      <p class="proof">Live: <a href="gaming.html">Card games</a></p>
+    </div>
+
+    <div class="build">
+      <div class="name">Research Tooling, Including the Negative Results</div>
+      <div class="type">Python &middot; quantitative research</div>
+      <p>
+        Systematic strategy research with walk-forward validation and an explicit record of what failed its
+        own measurement gate. Publishing the failures is the point: a backtest that only reports wins is not
+        evidence.
+      </p>
+      <p class="proof">Detail: <a href="finance.html">Finance</a></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How An Engagement Runs</h2>
+    <ol class="steps">
+      <li><strong>Sit with the task, not the tool.</strong> Half an hour watching the work actually being done, in the order it gets done. Most of the time is lost in steps nobody wrote down.</li>
+      <li><strong>Pick the one task worth automating.</strong> The one that repeats weekly, has a clear right answer, and cannot hurt anyone if it goes wrong on a Tuesday. Everything else waits.</li>
+      <li><strong>Build it small, in days.</strong> Agents do the scaffolding; I read every line before it ships. The output is one script or one page that does one job.</li>
+      <li><strong>Hand it over and train.</strong> The owner keeps the files, gets a runbook written in their language, and drives it themselves once while I watch. If they cannot run it without me, it is not finished.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Where AI Agents Sit In The Build</h2>
+    <p class="lede">
+      Agents write, refactor, and test faster than I type. They are also confidently wrong at a rate that
+      makes unreviewed output useless to a business owner. My rule is the same one I apply to any figure on
+      a page: if it cannot be re-run and re-checked, it does not ship. Every build above was agent-assisted
+      and human-verified &mdash; and the ones that work are the ones where I read the code instead of trusting
+      the summary.
+    </p>
+  </section>
+
+  <section>
+    <h2>Availability</h2>
+    <p class="lede">
+      I work as an individual, not an agency &mdash; one build at a time, in person or remote. Based in
+      Naples, FL through 2026 and relocating to St. Petersburg for Q4 2026, covering Pinellas and Tampa Bay
+      small businesses. Currently completing a B.S. in Accounting at Western Governors University, 27
+      competency units remaining after the term ending 2027-01-31.
+    </p>
+  </section>
+
+  <footer>
+    Nico Rubino &nbsp;&middot;&nbsp;
+    <a href="mailto:rubinonico.jobs@gmail.com">rubinonico.jobs@gmail.com</a>
+    &nbsp;&middot;&nbsp; 239-227-3823<br>
+    <a href="index.html">Main page</a> &nbsp;&middot;&nbsp; <a href="https://rubinonico.github.io/portfolio/">rubinonico.github.io/portfolio</a>
+  </footer>
+
+</div>
+</body>
+</html>
