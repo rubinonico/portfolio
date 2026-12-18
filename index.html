@@ -261,6 +261,11 @@
     <h2>Independent Research &amp; Projects</h2>
 
     <div class="project">
+      <div class="name">Tax Document Intake Pipeline</div>
+      <div class="desc">Reads a folder of client tax documents and identifies each one (W-2, 1099-INT, 1099-NEC, 1099-DIV, K-1, charitable receipt), filing it into a workpaper slot. A field it cannot read returns empty and the document goes to a human; it does not guess. Facts the documents prove run against 405 stored tax strategies, 15 carrying machine-evaluated eligibility rules; what is still missing becomes the list of questions a preparer asks, and a supplied answer closes them. On a 132-document synthetic corpus: 93.2% of 484 field values read exactly, 24 of 24 unreadable fields refused, no false alarms. <a href="intake.html">Measured run</a>.</div>
+    </div>
+
+    <div class="project">
       <div class="name">Systematic Quantitative Research</div>
       <div class="desc">Python research framework for systematic strategy development: data ingestion across multiple asset classes, signal computation, and walk-forward validation with embargo periods and sequential kill gates. Implemented HMM regime detection, spectral graph analysis, and volatility dynamics modeling. Research is version-controlled and includes post-mortems on methods that failed their own measurement gates.</div>
     </div>
