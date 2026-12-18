@@ -1,7 +1,8 @@
 # AGENTS.md — portfolio
 
-Static site published at **https://rubinonico.github.io/portfolio/** via GitHub Pages (`main` branch root,
-`.nojekyll` present). Source of truth for the public résumé surface. No build step — the HTML is the artifact.
+Static site published at **https://rubinonico.github.io/portfolio/** via GitHub Pages (`master` branch
+root, `.nojekyll` present). Source of truth for the public résumé surface. No build step — the HTML is
+the artifact.
 
 ## Layout
 
