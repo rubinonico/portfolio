@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Five-Dinner Planner, Nico Rubino</title>
-<meta name="description" content="A program that plans five weeknight dinners sharing one grocery trip. Plain-English walkthrough and a real generated week.">
+<meta name="description" content="A program that plans five weeknight dinners sharing one grocery trip, sized for a couple or a family of six. Plain-English walkthrough and a real generated week.">
 <style>
   :root {
     --ink: #1a1a1a;
@@ -40,7 +40,6 @@
     background: transparent; color: var(--ink); border: 1px solid var(--rule); border-radius: 2px;
   }
   .cta a.ghost:hover, .cta button.ghost:hover { border-color: var(--accent); color: var(--accent); }
-  .cta a.ghost { border-bottom: 1px solid var(--rule); }
 
   section { padding: 2rem 0; border-bottom: 1px solid var(--rule); }
   section:last-of-type { border-bottom: none; }
@@ -51,7 +50,7 @@
   .muted { color: var(--muted); }
   .small { font-size: 0.9rem; }
 
-  ol.steps { list-style: none; counter-reset: s; margin: 0.5rem 0 0.5rem; }
+  ol.steps { list-style: none; counter-reset: s; margin: 0.5rem 0; }
   ol.steps li { counter-increment: s; position: relative; padding-left: 2.2rem; margin-bottom: 0.85rem; }
   ol.steps li::before {
     content: counter(s); position: absolute; left: 0; top: 0.15rem;
@@ -59,21 +58,31 @@
     color: var(--accent); font-size: 0.85rem; text-align: center; line-height: 1.4rem;
   }
 
-  .control { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .control { display: flex; gap: 0.9rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.6rem; }
   button.run {
     font-family: inherit; font-size: 1rem; padding: 0.55rem 1.4rem; cursor: pointer;
     background: var(--accent); color: var(--cream); border: 1px solid var(--accent); border-radius: 2px;
   }
   button.run:hover { background: #6f1919; }
-  button.run:disabled { background: #b9a9a9; border-color: #b9a9a9; cursor: default; }
   .run-note { font-size: 0.95rem; color: var(--muted); font-style: italic; }
+
+  .household { margin-bottom: 1.1rem; }
+  .household .row { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+  .household .label { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 2px; overflow: hidden; }
+  .seg button {
+    font-family: inherit; font-size: 0.95rem; padding: 0.32rem 0.85rem; cursor: pointer;
+    background: var(--card); color: var(--ink); border: none; border-right: 1px solid var(--rule);
+  }
+  .seg button:last-child { border-right: none; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--cream); }
+  .household .hint { font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem; }
 
   .dish { border: 1px solid var(--rule); background: var(--card); padding: 1rem 1.1rem; margin-bottom: 0.85rem; }
   .dish .top { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
   .dish .cuisine { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
   .dish .phases { margin-top: 0.5rem; font-size: 0.95rem; color: var(--muted); }
   .dish .phases strong { color: var(--ink); font-weight: 700; }
-  .quick-tag { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pass); }
 
   .aisle { margin-bottom: 0.9rem; }
   .aisle .name { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
@@ -116,23 +125,37 @@
 
 <section>
   <h2>What it does</h2>
-  <p class="lede">You shop once. You prep once. For the next five nights you finish dinner in minutes, and nothing sits in the fridge going to waste.</p>
+  <p class="lede">You shop once. You prep once. For the next five nights you finish dinner in minutes, and the shopping list is sized to your household rather than to whatever a recipe happened to be written for.</p>
   <p>That method belongs to Zoe Barrie, who publishes it as Restaurant Dropout under the name Ingredient Prep and does it by hand every week. The planner here turns the method into rules a program can check, then searches a large recipe dataset for a week that satisfies all of them at once.</p>
   <ol class="steps">
-    <li><strong>One grocery trip.</strong> Every dinner draws on a single haul. The program scores shared ingredients by how unusual they are, so a shared jar of fish sauce counts and a shared pinch of salt counts for nothing.</li>
-    <li><strong>One prep day.</strong> Long, patient work (braises, marinades, soaking) happens once, ahead of time.</li>
-    <li><strong>Five serving days.</strong> Each night finishes a different dinner in half an hour or less.</li>
-    <li><strong>One quick dinner.</strong> The fifth night is deliberately easy, for the evening after a hard shift.</li>
+    <li><strong>Tell it how many people you feed.</strong> A couple, a family of six, anything between. The week stays the same; every quantity is multiplied by your household divided by the recipe's own serving count.</li>
+    <li><strong>One grocery trip.</strong> Every dinner draws on a single haul. Shared ingredients are scored by how unusual they are, so a shared jar of fish sauce counts and a shared pinch of salt counts for nothing.</li>
+    <li><strong>One prep day.</strong> Long, patient work such as braises and marinades happens once, ahead of time.</li>
+    <li><strong>Five serving days.</strong> Each night finishes a different dinner in half an hour or less, and the fifth is deliberately easy for the evening after a hard shift.</li>
   </ol>
 </section>
 
 <section id="demo">
   <h2>The week it generated</h2>
-  <p>The button replays one real run from the program's sample kitchen. The planner runs on a computer, so there is nothing to install here: the page shows exactly what the program printed.</p>
+  <p>The button replays one real run from the program's sample kitchen. The planner runs on your computer, so there is nothing to install here: the page shows what the program printed.</p>
+
+  <div class="household">
+    <div class="row">
+      <span class="label">Household</span>
+      <span class="seg" role="group" aria-label="Household size">
+        <button data-serves="2" aria-pressed="false">2 people</button>
+        <button data-serves="4" aria-pressed="true">4 people</button>
+        <button data-serves="6" aria-pressed="false">6 people</button>
+      </span>
+    </div>
+    <div class="hint" id="householdHint"></div>
+  </div>
+
   <div class="control">
     <button class="run" id="run">Show the week</button>
     <span class="run-note" id="runScore"></span>
   </div>
+
   <div id="out">
     <div id="dishes"></div>
     <div id="listWrap" hidden>
@@ -142,7 +165,7 @@
     </div>
     <div id="gates" hidden>
       <h3 style="margin-top:1.6rem">The checks it has to pass</h3>
-      <p class="small muted">A week is rejected unless all five pass. The validator lives in the repository and prints the same table.</p>
+      <p class="small muted">A week is rejected unless all five pass. The validator in the repository prints the same table.</p>
       <div id="gateRows"></div>
     </div>
   </div>
@@ -165,12 +188,13 @@
 
 <section>
   <h2>Run it yourself</h2>
-  <p>Python 3.9 or newer, no libraries to install. Two commands, about two seconds:</p>
+  <p>Python 3.9 or newer, no libraries to install. Three commands, about two seconds:</p>
 <pre><code>python tools/plan_week_fc.py --pool examples/example_pool.json \
-    --cuisines indian,mexican,thai --contract --out out/demo/week.json
+    --cuisines indian,mexican,thai --serves 6 --contract --out out/demo/week.json
 
-python tools/validate_week.py out/demo/week.contract.json</code></pre>
-  <p>The second command prints the pass or fail line for each of the five checks. The repository also carries the full pipeline, the documentation, and the record of what broke while it was built, including claims that were withdrawn after measurement contradicted them.</p>
+python tools/validate_week.py out/demo/week.contract.json
+python tests/test_serves.py</code></pre>
+  <p>Change <code>--serves</code> to 2 or 4 and rerun: the dinners stay the same and the shopping list changes. The last command asserts that, including that 4.5 cans of coconut milk becomes 5 on the list.</p>
   <p><a href="https://github.com/rubinonico/cooking-project">github.com/rubinonico/cooking-project</a> · <a href="https://github.com/rubinonico/cooking-project/blob/master/docs/BUILD-LOG.md">the build log</a></p>
 </section>
 
@@ -179,6 +203,7 @@ python tools/validate_week.py out/demo/week.contract.json</code></pre>
   <table>
     <tr><td>Claims</td><td>Checked</td></tr>
     <tr><td>A generated week satisfies five stated structural rules</td><td>Printed gate table</td></tr>
+    <tr><td>Quantities are scaled by household size, per dish</td><td>serve counts come from each recipe row</td></tr>
     <tr><td>Day-1 and serving-day phases derived from preparation and cooking times</td><td>Not read from recipe instructions</td></tr>
     <tr><td>Nothing has been cooked or tasted</td><td>Stated wherever results appear</td></tr>
   </table>
@@ -189,7 +214,9 @@ python tools/validate_week.py out/demo/week.contract.json</code></pre>
 
 <script>
 document.documentElement.className += ' js';
-var W = {"dishes": [{"name": "Pork Bowl", "cuisine": "mexican", "servings": 4, "prepH": 4.3, "cookM": 35, "ings": 7, "kind": "prep"}, {"name": "Lentil Pot", "cuisine": "indian", "servings": 4, "prepH": 4.1, "cookM": 35, "ings": 8, "kind": "prep"}, {"name": "Coconut Chicken Curry Base", "cuisine": "thai", "servings": 4, "prepH": 4.0, "cookM": 30, "ings": 7, "kind": "prep"}, {"name": "Shredded Chicken Filling", "cuisine": "mexican", "servings": 4, "prepH": 4.2, "cookM": 25, "ings": 6, "kind": "prep"}, {"name": "Quick Bean Tacos", "cuisine": "mexican", "servings": 4, "prepH": 0.2, "cookM": 15, "ings": 4, "kind": "quick"}], "aisles": [{"aisle": "Produce", "items": [{"name": "chili", "qty": "5 whole", "uses": 2}, {"name": "garlic", "qty": "20 clove", "uses": 4}, {"name": "ginger", "qty": "2 thumb", "uses": 2}, {"name": "lime", "qty": "12 whole", "uses": 4}, {"name": "onion", "qty": "1 large + 4 medium", "uses": 4}, {"name": "tomato", "qty": "1.3 lb", "uses": 2}]}, {"aisle": "Grains and pasta", "items": [{"name": "black bean", "qty": "2 can", "uses": 1}, {"name": "lentil", "qty": "2 cups", "uses": 1}, {"name": "rice", "qty": "4 cups", "uses": 2}, {"name": "tortilla", "qty": "8 whole", "uses": 1}]}, {"aisle": "Spices", "items": [{"name": "coriander", "qty": "1 bunch", "uses": 1}, {"name": "cumin seed", "qty": "1 tbsp", "uses": 2}, {"name": "turmeric", "qty": "1 tsp", "uses": 1}]}, {"aisle": "Protein and other", "items": [{"name": "chicken thigh", "qty": "6.6 lb", "uses": 2}, {"name": "pork shoulder", "qty": "3.3 lb", "uses": 1}]}, {"aisle": "Sauces and condiments", "items": [{"name": "coconut milk", "qty": "3 can", "uses": 2}]}], "haulLines": 16, "shared": 10, "overlap": 0.625, "cuisines": 3, "cuisineList": "indian, mexican, thai", "single": 6};
+var W = {"2": {"serves": 2, "dishes": [{"name": "Pork Bowl", "cuisine": "mexican", "servings": 4, "factor": 0.5, "prepH": 4.3, "cookM": 35, "ings": 7, "kind": "prep"}, {"name": "Lentil Pot", "cuisine": "indian", "servings": 4, "factor": 0.5, "prepH": 4.1, "cookM": 35, "ings": 8, "kind": "prep"}, {"name": "Coconut Chicken Curry Base", "cuisine": "thai", "servings": 4, "factor": 0.5, "prepH": 4.0, "cookM": 30, "ings": 7, "kind": "prep"}, {"name": "Shredded Chicken Filling", "cuisine": "mexican", "servings": 4, "factor": 0.5, "prepH": 4.2, "cookM": 25, "ings": 6, "kind": "prep"}, {"name": "Quick Bean Tacos", "cuisine": "mexican", "servings": 4, "factor": 0.5, "prepH": 0.2, "cookM": 15, "ings": 4, "kind": "quick"}], "aisles": [{"aisle": "Produce", "items": [{"name": "chili", "qty": "3 whole", "uses": 2}, {"name": "garlic", "qty": "10 clove", "uses": 4}, {"name": "ginger", "qty": "1 thumb", "uses": 2}, {"name": "lime", "qty": "6 whole", "uses": 4}, {"name": "onion", "qty": "1 large + 2 medium", "uses": 4}, {"name": "tomato", "qty": "300 g", "uses": 2}]}, {"aisle": "Grains and pasta", "items": [{"name": "black bean", "qty": "1 can", "uses": 1}, {"name": "lentil", "qty": "1 cup", "uses": 1}, {"name": "rice", "qty": "2 cups", "uses": 2}, {"name": "tortilla", "qty": "4 whole", "uses": 1}]}, {"aisle": "Spices", "items": [{"name": "coriander", "qty": "1 bunch", "uses": 1}, {"name": "cumin seed", "qty": "1.5 tsp", "uses": 2}, {"name": "turmeric", "qty": "0.5 tsp", "uses": 1}]}, {"aisle": "Protein and other", "items": [{"name": "chicken thigh", "qty": "3.3 lb", "uses": 2}, {"name": "pork shoulder", "qty": "1.7 lb", "uses": 1}]}, {"aisle": "Sauces and condiments", "items": [{"name": "coconut milk", "qty": "2 can", "uses": 2}]}], "haulLines": 16, "shared": 10, "cuisines": 3, "cuisineList": "indian, mexican, thai", "firstPrep": 0.2, "longestCook": 35, "quickCook": 15, "scaledDishes": 5}, "4": {"serves": 4, "dishes": [{"name": "Pork Bowl", "cuisine": "mexican", "servings": 4, "factor": 1.0, "prepH": 4.3, "cookM": 35, "ings": 7, "kind": "prep"}, {"name": "Lentil Pot", "cuisine": "indian", "servings": 4, "factor": 1.0, "prepH": 4.1, "cookM": 35, "ings": 8, "kind": "prep"}, {"name": "Coconut Chicken Curry Base", "cuisine": "thai", "servings": 4, "factor": 1.0, "prepH": 4.0, "cookM": 30, "ings": 7, "kind": "prep"}, {"name": "Shredded Chicken Filling", "cuisine": "mexican", "servings": 4, "factor": 1.0, "prepH": 4.2, "cookM": 25, "ings": 6, "kind": "prep"}, {"name": "Quick Bean Tacos", "cuisine": "mexican", "servings": 4, "factor": 1.0, "prepH": 0.2, "cookM": 15, "ings": 4, "kind": "quick"}], "aisles": [{"aisle": "Produce", "items": [{"name": "chili", "qty": "5 whole", "uses": 2}, {"name": "garlic", "qty": "20 clove", "uses": 4}, {"name": "ginger", "qty": "2 thumb", "uses": 2}, {"name": "lime", "qty": "12 whole", "uses": 4}, {"name": "onion", "qty": "1 large + 4 medium", "uses": 4}, {"name": "tomato", "qty": "1.3 lb", "uses": 2}]}, {"aisle": "Grains and pasta", "items": [{"name": "black bean", "qty": "2 can", "uses": 1}, {"name": "lentil", "qty": "2 cups", "uses": 1}, {"name": "rice", "qty": "4 cups", "uses": 2}, {"name": "tortilla", "qty": "8 whole", "uses": 1}]}, {"aisle": "Spices", "items": [{"name": "coriander", "qty": "1 bunch", "uses": 1}, {"name": "cumin seed", "qty": "1 tbsp", "uses": 2}, {"name": "turmeric", "qty": "1 tsp", "uses": 1}]}, {"aisle": "Protein and other", "items": [{"name": "chicken thigh", "qty": "6.6 lb", "uses": 2}, {"name": "pork shoulder", "qty": "3.3 lb", "uses": 1}]}, {"aisle": "Sauces and condiments", "items": [{"name": "coconut milk", "qty": "3 can", "uses": 2}]}], "haulLines": 16, "shared": 10, "cuisines": 3, "cuisineList": "indian, mexican, thai", "firstPrep": 0.2, "longestCook": 35, "quickCook": 15, "scaledDishes": 0}, "6": {"serves": 6, "dishes": [{"name": "Pork Bowl", "cuisine": "mexican", "servings": 4, "factor": 1.5, "prepH": 4.3, "cookM": 35, "ings": 7, "kind": "prep"}, {"name": "Lentil Pot", "cuisine": "indian", "servings": 4, "factor": 1.5, "prepH": 4.1, "cookM": 35, "ings": 8, "kind": "prep"}, {"name": "Coconut Chicken Curry Base", "cuisine": "thai", "servings": 4, "factor": 1.5, "prepH": 4.0, "cookM": 30, "ings": 7, "kind": "prep"}, {"name": "Shredded Chicken Filling", "cuisine": "mexican", "servings": 4, "factor": 1.5, "prepH": 4.2, "cookM": 25, "ings": 6, "kind": "prep"}, {"name": "Quick Bean Tacos", "cuisine": "mexican", "servings": 4, "factor": 1.5, "prepH": 0.2, "cookM": 15, "ings": 4, "kind": "quick"}], "aisles": [{"aisle": "Produce", "items": [{"name": "chili", "qty": "8 whole", "uses": 2}, {"name": "garlic", "qty": "30 clove", "uses": 4}, {"name": "ginger", "qty": "3 thumb", "uses": 2}, {"name": "lime", "qty": "18 whole", "uses": 4}, {"name": "onion", "qty": "2 large + 6 medium", "uses": 4}, {"name": "tomato", "qty": "2 lb", "uses": 2}]}, {"aisle": "Grains and pasta", "items": [{"name": "black bean", "qty": "3 can", "uses": 1}, {"name": "lentil", "qty": "3 cups", "uses": 1}, {"name": "rice", "qty": "6 cups", "uses": 2}, {"name": "tortilla", "qty": "12 whole", "uses": 1}]}, {"aisle": "Spices", "items": [{"name": "coriander", "qty": "2 bunch", "uses": 1}, {"name": "cumin seed", "qty": "1.5 tbsp", "uses": 2}, {"name": "turmeric", "qty": "1.5 tsp", "uses": 1}]}, {"aisle": "Protein and other", "items": [{"name": "chicken thigh", "qty": "9.9 lb", "uses": 2}, {"name": "pork shoulder", "qty": "5 lb", "uses": 1}]}, {"aisle": "Sauces and condiments", "items": [{"name": "coconut milk", "qty": "5 can", "uses": 2}]}], "haulLines": 16, "shared": 10, "cuisines": 3, "cuisineList": "indian, mexican, thai", "firstPrep": 0.2, "longestCook": 35, "quickCook": 15, "scaledDishes": 5}};
+var household = 4;
+var started = false;
 
 var dishEl = document.getElementById('dishes');
 var listWrap = document.getElementById('listWrap');
@@ -198,6 +225,7 @@ var listEl = document.getElementById('list');
 var gateRows = document.getElementById('gateRows');
 var btn = document.getElementById('run');
 var scoreEl = document.getElementById('runScore');
+var hintEl = document.getElementById('householdHint');
 
 function el(tag, cls, text) {
   var e = document.createElement(tag);
@@ -210,30 +238,31 @@ function dishCard(d) {
   var wrap = el('div', 'dish revealable');
   var top = el('div', 'top');
   top.appendChild(el('strong', '', d.name));
-  var right = el('span', 'cuisine', d.kind === 'quick' ? d.cuisine + ' · quick' : d.cuisine);
-  top.appendChild(right);
+  top.appendChild(el('span', 'cuisine', d.kind === 'quick' ? d.cuisine + ' · quick' : d.cuisine));
   wrap.appendChild(top);
 
+  var food = d.servings ? 'Recipe serves ' + d.servings + ', scaled ×' + d.factor + ' for your ' + W[household].serves : '';
   var meta = el('div', 'phases');
   if (d.kind === 'quick') {
-    meta.innerHTML = '<strong>No prep ahead.</strong> ' + d.cookM + ' minutes start to table · ' + d.ings + ' ingredients';
+    meta.innerHTML = '<strong>No prep ahead.</strong> ' + d.cookM + ' minutes start to table · ' +
+                     d.ings + ' ingredients · ' + food;
   } else {
     meta.innerHTML = '<strong>Prep ahead:</strong> ' + d.prepH + ' hours · <strong>Serve:</strong> ' +
-                     d.cookM + ' minutes · ' + d.ings + ' ingredients';
+                     d.cookM + ' minutes · ' + d.ings + ' ingredients · ' + food;
   }
   wrap.appendChild(meta);
   return wrap;
 }
 
 function render() {
+  var H = W[household];
   dishEl.innerHTML = '';
   listEl.innerHTML = '';
   gateRows.innerHTML = '';
 
-  W.dishes.forEach(function (d) { dishEl.appendChild(dishCard(d)); });
+  H.dishes.forEach(function (d) { dishEl.appendChild(dishCard(d)); });
 
-  listEl.innerHTML = '';
-  W.aisles.forEach(function (a) {
+  H.aisles.forEach(function (a) {
     var box = el('div', 'aisle revealable');
     box.appendChild(el('div', 'name', a.aisle));
     var ul = el('ul');
@@ -247,14 +276,14 @@ function render() {
     listEl.appendChild(box);
   });
 
-  var gates = [
+  var checks = [
     ['One haul', 'every ingredient any dinner needs is on the list'],
     ['Prep day', 'each braise or marinade has work that happened ahead'],
     ['Serving day', 'each dinner finishes on the night it is eaten'],
-    ['Shared pantry', W.shared + ' of ' + W.haulLines + ' items appear in two or more dinners'],
-    ['Cuisine spread', W.cuisines + ' cuisines: ' + W.cuisineList]
+    ['Shared pantry', H.shared + ' of ' + H.haulLines + ' items appear in two or more dinners'],
+    ['Cuisine spread', H.cuisines + ' cuisines: ' + H.cuisineList]
   ];
-  gates.forEach(function (g, i) {
+  checks.forEach(function (g) {
     var row = el('div', 'gate revealable');
     row.appendChild(el('span', 'mark', 'PASS'));
     var t = el('span');
@@ -264,27 +293,43 @@ function render() {
   });
 
   document.getElementById('listNote').textContent =
-    W.haulLines + ' grocery items, ' + W.aisles.length + ' aisles, ' + W.shared + ' of them used by more than one dinner.';
+    H.haulLines + ' grocery items for ' + H.serves + ' people, ' + H.aisles.length + ' aisles, ' +
+    H.shared + ' of them used by more than one dinner.';
 
   listWrap.hidden = false;
   gatesBox.hidden = false;
 
-  var nodes = document.querySelectorAll('.revealable');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  nodes.forEach(function (n, i) {
+  document.querySelectorAll('.revealable').forEach(function (n, i) {
     if (reduce) { n.classList.add('in'); return; }
     setTimeout(function () { n.classList.add('in'); }, 40 * i);
   });
 
-  scoreEl.innerHTML = '<strong>' + W.dishes.length + ' dinners</strong> · <strong>' + W.haulLines +
-    ' grocery items</strong> · <strong>' + W.shared + '</strong> of those items used in more than one dinner';
+  scoreEl.innerHTML = '<strong>' + H.dishes.length + ' dinners</strong> · <strong>' + H.haulLines +
+    ' grocery items</strong> · <strong>' + H.shared + '</strong> of those items used in more than one dinner';
+}
+
+function setHousehold(n) {
+  household = n;
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(Number(b.dataset.serves) === n));
+  });
+  var H = W[n];
+  hintEl.textContent = (H.scaledDishes === 0
+    ? 'Every dinner in this week is already written for ' + n + ' people.'
+    : 'All ' + H.dishes.length + ' dinners scaled for ' + n + ' people. The week does not change, only the shopping list.')
+  if (started) { render(); }
 }
 
 function startRun() {
-  if (btn.disabled) { document.querySelector('#demo').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  started = true;
   btn.textContent = 'Replay the sample week';
   render();
 }
+
+document.querySelectorAll('.seg button').forEach(function (b) {
+  b.addEventListener('click', function () { setHousehold(Number(b.dataset.serves)); });
+});
 
 document.getElementById('ctaRun').addEventListener('click', function () {
   startRun();
@@ -292,10 +337,11 @@ document.getElementById('ctaRun').addEventListener('click', function () {
 });
 
 btn.addEventListener('click', function () {
-  btn.disabled = true;
-  btn.textContent = 'Week generated';
-  render();
+  startRun();
+  document.querySelector('#demo').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
+
+setHousehold(4);
 </script>
 </body>
 </html>
