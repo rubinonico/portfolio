@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Five-Dinner Planner, Nico Rubino</title>
+<meta name="description" content="A program that plans five weeknight dinners sharing one grocery trip. Plain-English walkthrough and a real generated week.">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #555;
+    --rule: #c9c2b4;
+    --accent: #8a1f1f;
+    --cream: #faf8f4;
+    --card: #fffdf9;
+    --pass: #2c5d3f;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Times New Roman', Georgia, serif;
+    line-height: 1.7;
+    padding: 0 1.25rem 4rem;
+  }
+  .page { max-width: 720px; margin: 3rem auto; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  a:hover { border-bottom-color: var(--accent); }
+
+  header { text-align: center; padding-bottom: 1.25rem; border-bottom: 1.5px solid var(--rule); }
+  h1 { font-size: 2.3rem; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 0.35rem; }
+  .kicker { font-size: 1.1rem; font-style: italic; color: var(--accent); margin-bottom: 0.6rem; }
+  .backlink { font-size: 0.86rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .backlink a { color: var(--muted); border-bottom-color: var(--rule); }
+  .backlink a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+
+  .cta { margin-top: 1.1rem; display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+  .cta a.ghost, .cta button.ghost {
+    font-family: inherit; font-size: 0.98rem; padding: 0.5rem 1.2rem; cursor: pointer;
+    background: transparent; color: var(--ink); border: 1px solid var(--rule); border-radius: 2px;
+  }
+  .cta a.ghost:hover, .cta button.ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .cta a.ghost { border-bottom: 1px solid var(--rule); }
+
+  section { padding: 2rem 0; border-bottom: 1px solid var(--rule); }
+  section:last-of-type { border-bottom: none; }
+  h2 { font-size: 1.15rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; font-weight: 700; }
+  h3 { font-size: 1.02rem; margin-bottom: 0.3rem; }
+  p { margin-bottom: 0.9rem; }
+  .lede { font-size: 1.12rem; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.9rem; }
+
+  ol.steps { list-style: none; counter-reset: s; margin: 0.5rem 0 0.5rem; }
+  ol.steps li { counter-increment: s; position: relative; padding-left: 2.2rem; margin-bottom: 0.85rem; }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 0.15rem;
+    width: 1.45rem; height: 1.45rem; border: 1px solid var(--rule); border-radius: 50%;
+    color: var(--accent); font-size: 0.85rem; text-align: center; line-height: 1.4rem;
+  }
+
+  .control { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  button.run {
+    font-family: inherit; font-size: 1rem; padding: 0.55rem 1.4rem; cursor: pointer;
+    background: var(--accent); color: var(--cream); border: 1px solid var(--accent); border-radius: 2px;
+  }
+  button.run:hover { background: #6f1919; }
+  button.run:disabled { background: #b9a9a9; border-color: #b9a9a9; cursor: default; }
+  .run-note { font-size: 0.95rem; color: var(--muted); font-style: italic; }
+
+  .dish { border: 1px solid var(--rule); background: var(--card); padding: 1rem 1.1rem; margin-bottom: 0.85rem; }
+  .dish .top { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  .dish .cuisine { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .dish .phases { margin-top: 0.5rem; font-size: 0.95rem; color: var(--muted); }
+  .dish .phases strong { color: var(--ink); font-weight: 700; }
+  .quick-tag { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pass); }
+
+  .aisle { margin-bottom: 0.9rem; }
+  .aisle .name { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .aisle ul { list-style: none; }
+  .aisle li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dotted var(--rule); padding: 0.18rem 0; font-size: 0.97rem; }
+  .aisle li .uses { color: var(--muted); font-size: 0.85rem; }
+
+  .gate { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.45rem 0; border-bottom: 1px dotted var(--rule); }
+  .gate .mark { color: var(--pass); font-weight: 700; min-width: 3.2rem; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.96rem; margin-bottom: 0.6rem; }
+  td { padding: 0.32rem 0; border-bottom: 1px dotted var(--rule); vertical-align: top; }
+  td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+  pre { background: #f2ede3; border: 1px solid var(--rule); padding: 0.85rem 1rem; overflow-x: auto; font-size: 0.86rem; line-height: 1.55; margin-bottom: 0.7rem; }
+  code { font-family: Consolas, 'Courier New', monospace; }
+
+  .note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 0.9rem; margin-top: 0.6rem; }
+
+  html.js .revealable { opacity: 0; transform: translateY(8px); transition: opacity 240ms ease-out, transform 240ms ease-out; }
+  html.js .revealable.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .revealable { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="backlink"><a href="index.html">Nico Rubino</a> &nbsp;·&nbsp; <a href="https://github.com/rubinonico/cooking-project">GitHub repository</a></div>
+  <h1>Five-Dinner Planner</h1>
+  <div class="kicker">Five weeknight dinners. One grocery trip. One prep day.</div>
+  <p class="muted small">A program, written in Python, that builds the week for you and then checks its own work.</p>
+  <div class="cta">
+    <button class="run" id="ctaRun">Show a generated week</button>
+    <a class="ghost" href="https://github.com/rubinonico/cooking-project">Open the GitHub repository</a>
+  </div>
+</header>
+
+<section>
+  <h2>What it does</h2>
+  <p class="lede">You shop once. You prep once. For the next five nights you finish dinner in minutes, and nothing sits in the fridge going to waste.</p>
+  <p>That method belongs to Zoe Barrie, who publishes it as Restaurant Dropout under the name Ingredient Prep and does it by hand every week. The planner here turns the method into rules a program can check, then searches a large recipe dataset for a week that satisfies all of them at once.</p>
+  <ol class="steps">
+    <li><strong>One grocery trip.</strong> Every dinner draws on a single haul. The program scores shared ingredients by how unusual they are, so a shared jar of fish sauce counts and a shared pinch of salt counts for nothing.</li>
+    <li><strong>One prep day.</strong> Long, patient work (braises, marinades, soaking) happens once, ahead of time.</li>
+    <li><strong>Five serving days.</strong> Each night finishes a different dinner in half an hour or less.</li>
+    <li><strong>One quick dinner.</strong> The fifth night is deliberately easy, for the evening after a hard shift.</li>
+  </ol>
+</section>
+
+<section id="demo">
+  <h2>The week it generated</h2>
+  <p>The button replays one real run from the program's sample kitchen. The planner runs on a computer, so there is nothing to install here: the page shows exactly what the program printed.</p>
+  <div class="control">
+    <button class="run" id="run">Show the week</button>
+    <span class="run-note" id="runScore"></span>
+  </div>
+  <div id="out">
+    <div id="dishes"></div>
+    <div id="listWrap" hidden>
+      <h3 style="margin-top:1.6rem">The shopping list, sorted by aisle</h3>
+      <p class="small muted" id="listNote"></p>
+      <div id="list"></div>
+    </div>
+    <div id="gates" hidden>
+      <h3 style="margin-top:1.6rem">The checks it has to pass</h3>
+      <p class="small muted">A week is rejected unless all five pass. The validator lives in the repository and prints the same table.</p>
+      <div id="gateRows"></div>
+    </div>
+  </div>
+  <div class="note">The dishes on this page were written for this demonstration, not taken from the recipe dataset. No dinner shown here has been cooked or tasted.</div>
+</section>
+
+<section>
+  <h2>What the full pipeline measured</h2>
+  <p>Run against the complete recipe dataset rather than the sample kitchen:</p>
+  <table>
+    <tr><td>Recipes screened</td><td>490,457</td></tr>
+    <tr><td>Dinners with real prep-ahead work</td><td>429</td></tr>
+    <tr><td>Quick comfort dinners</td><td>2,911</td></tr>
+    <tr><td>A generated week</td><td>5 dinners, 5 cuisines</td></tr>
+    <tr><td>Shopping lines for that week</td><td>48 (3 assumed already in the kitchen)</td></tr>
+    <tr><td>Ingredients shared by two or more dinners</td><td>16.7 per cent of the total</td></tr>
+  </table>
+  <p class="small muted">Cuisines in that run: chinese, indian, japanese, mexican, thai. More cuisines in one week means more shopping, so the program caps the spread instead of maximising it. That trade-off is measured, not assumed.</p>
+</section>
+
+<section>
+  <h2>Run it yourself</h2>
+  <p>Python 3.9 or newer, no libraries to install. Two commands, about two seconds:</p>
+<pre><code>python tools/plan_week_fc.py --pool examples/example_pool.json \
+    --cuisines indian,mexican,thai --contract --out out/demo/week.json
+
+python tools/validate_week.py out/demo/week.contract.json</code></pre>
+  <p>The second command prints the pass or fail line for each of the five checks. The repository also carries the full pipeline, the documentation, and the record of what broke while it was built, including claims that were withdrawn after measurement contradicted them.</p>
+  <p><a href="https://github.com/rubinonico/cooking-project">github.com/rubinonico/cooking-project</a> · <a href="https://github.com/rubinonico/cooking-project/blob/master/docs/BUILD-LOG.md">the build log</a></p>
+</section>
+
+<section>
+  <h2>What it is not</h2>
+  <table>
+    <tr><td>Claims</td><td>Checked</td></tr>
+    <tr><td>A generated week satisfies five stated structural rules</td><td>Printed gate table</td></tr>
+    <tr><td>Day-1 and serving-day phases derived from preparation and cooking times</td><td>Not read from recipe instructions</td></tr>
+    <tr><td>Nothing has been cooked or tasted</td><td>Stated wherever results appear</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:0.8rem">The method is Zoe Barrie's. This project quantifies and automates the procedure and does not reproduce her paid material. Code is MIT licensed.</p>
+</section>
+
+</div>
+
+<script>
+document.documentElement.className += ' js';
+var W = {"dishes": [{"name": "Pork Bowl", "cuisine": "mexican", "servings": 4, "prepH": 4.3, "cookM": 35, "ings": 7, "kind": "prep"}, {"name": "Lentil Pot", "cuisine": "indian", "servings": 4, "prepH": 4.1, "cookM": 35, "ings": 8, "kind": "prep"}, {"name": "Coconut Chicken Curry Base", "cuisine": "thai", "servings": 4, "prepH": 4.0, "cookM": 30, "ings": 7, "kind": "prep"}, {"name": "Shredded Chicken Filling", "cuisine": "mexican", "servings": 4, "prepH": 4.2, "cookM": 25, "ings": 6, "kind": "prep"}, {"name": "Quick Bean Tacos", "cuisine": "mexican", "servings": 4, "prepH": 0.2, "cookM": 15, "ings": 4, "kind": "quick"}], "aisles": [{"aisle": "Produce", "items": [{"name": "chili", "qty": "5 whole", "uses": 2}, {"name": "garlic", "qty": "20 clove", "uses": 4}, {"name": "ginger", "qty": "2 thumb", "uses": 2}, {"name": "lime", "qty": "12 whole", "uses": 4}, {"name": "onion", "qty": "1 large + 4 medium", "uses": 4}, {"name": "tomato", "qty": "1.3 lb", "uses": 2}]}, {"aisle": "Grains and pasta", "items": [{"name": "black bean", "qty": "2 can", "uses": 1}, {"name": "lentil", "qty": "2 cups", "uses": 1}, {"name": "rice", "qty": "4 cups", "uses": 2}, {"name": "tortilla", "qty": "8 whole", "uses": 1}]}, {"aisle": "Spices", "items": [{"name": "coriander", "qty": "1 bunch", "uses": 1}, {"name": "cumin seed", "qty": "1 tbsp", "uses": 2}, {"name": "turmeric", "qty": "1 tsp", "uses": 1}]}, {"aisle": "Protein and other", "items": [{"name": "chicken thigh", "qty": "6.6 lb", "uses": 2}, {"name": "pork shoulder", "qty": "3.3 lb", "uses": 1}]}, {"aisle": "Sauces and condiments", "items": [{"name": "coconut milk", "qty": "3 can", "uses": 2}]}], "haulLines": 16, "shared": 10, "overlap": 0.625, "cuisines": 3, "cuisineList": "indian, mexican, thai", "single": 6};
+
+var dishEl = document.getElementById('dishes');
+var listWrap = document.getElementById('listWrap');
+var gatesBox = document.getElementById('gates');
+var listEl = document.getElementById('list');
+var gateRows = document.getElementById('gateRows');
+var btn = document.getElementById('run');
+var scoreEl = document.getElementById('runScore');
+
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
+}
+
+function dishCard(d) {
+  var wrap = el('div', 'dish revealable');
+  var top = el('div', 'top');
+  top.appendChild(el('strong', '', d.name));
+  var right = el('span', 'cuisine', d.kind === 'quick' ? d.cuisine + ' · quick' : d.cuisine);
+  top.appendChild(right);
+  wrap.appendChild(top);
+
+  var meta = el('div', 'phases');
+  if (d.kind === 'quick') {
+    meta.innerHTML = '<strong>No prep ahead.</strong> ' + d.cookM + ' minutes start to table · ' + d.ings + ' ingredients';
+  } else {
+    meta.innerHTML = '<strong>Prep ahead:</strong> ' + d.prepH + ' hours · <strong>Serve:</strong> ' +
+                     d.cookM + ' minutes · ' + d.ings + ' ingredients';
+  }
+  wrap.appendChild(meta);
+  return wrap;
+}
+
+function render() {
+  dishEl.innerHTML = '';
+  listEl.innerHTML = '';
+  gateRows.innerHTML = '';
+
+  W.dishes.forEach(function (d) { dishEl.appendChild(dishCard(d)); });
+
+  listEl.innerHTML = '';
+  W.aisles.forEach(function (a) {
+    var box = el('div', 'aisle revealable');
+    box.appendChild(el('div', 'name', a.aisle));
+    var ul = el('ul');
+    a.items.forEach(function (it) {
+      var li = el('li');
+      li.appendChild(el('span', '', it.name + (it.qty ? ', ' + it.qty : '')));
+      li.appendChild(el('span', 'uses', it.uses > 1 ? 'used ' + it.uses + ' times' : 'used once'));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    listEl.appendChild(box);
+  });
+
+  var gates = [
+    ['One haul', 'every ingredient any dinner needs is on the list'],
+    ['Prep day', 'each braise or marinade has work that happened ahead'],
+    ['Serving day', 'each dinner finishes on the night it is eaten'],
+    ['Shared pantry', W.shared + ' of ' + W.haulLines + ' items appear in two or more dinners'],
+    ['Cuisine spread', W.cuisines + ' cuisines: ' + W.cuisineList]
+  ];
+  gates.forEach(function (g, i) {
+    var row = el('div', 'gate revealable');
+    row.appendChild(el('span', 'mark', 'PASS'));
+    var t = el('span');
+    t.innerHTML = '<strong>' + g[0] + '.</strong> ' + g[1];
+    row.appendChild(t);
+    gateRows.appendChild(row);
+  });
+
+  document.getElementById('listNote').textContent =
+    W.haulLines + ' grocery items, ' + W.aisles.length + ' aisles, ' + W.shared + ' of them used by more than one dinner.';
+
+  listWrap.hidden = false;
+  gatesBox.hidden = false;
+
+  var nodes = document.querySelectorAll('.revealable');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  nodes.forEach(function (n, i) {
+    if (reduce) { n.classList.add('in'); return; }
+    setTimeout(function () { n.classList.add('in'); }, 40 * i);
+  });
+
+  scoreEl.innerHTML = '<strong>' + W.dishes.length + ' dinners</strong> · <strong>' + W.haulLines +
+    ' grocery items</strong> · <strong>' + W.shared + '</strong> of those items used in more than one dinner';
+}
+
+function startRun() {
+  if (btn.disabled) { document.querySelector('#demo').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  btn.textContent = 'Replay the sample week';
+  render();
+}
+
+document.getElementById('ctaRun').addEventListener('click', function () {
+  startRun();
+  document.querySelector('#demo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+btn.addEventListener('click', function () {
+  btn.disabled = true;
+  btn.textContent = 'Week generated';
+  render();
+});
+</script>
+</body>
+</html>
